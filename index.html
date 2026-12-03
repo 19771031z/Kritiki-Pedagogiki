@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πύλη Κριτικής Παιδαγωγικής και Εκπαίδευσης</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Commissioner:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sober, scholarly, a working archive for a community of educators
+   IDEA: the bookshelf of conference proceedings, with visible gaps still to be filled
+   PICTURE: a shelf of volume spines, one per conference, missing volumes drawn as outlines
+   COLOUR and TYPE: deep ink-blue fields, vermilion accent, ochre support; GFS Didot (Greek typographic heritage) + Commissioner
+   LAYOUT: masthead, hero with shelf, searchable proceedings catalogue, journals, material, events, dialogue, about */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#151a24,#e9ecf2);--mute:light-dark(#566074,#a3adc0);
+--deep:light-dark(#1d2b4f,#18233f);--deepink:#f2f4f8;--red:light-dark(#c8402a,#ef6a52);--och:light-dark(#d39a1f,#e8b44a);
+--line:light-dark(#dfe3ea,#2a3550);--soft:light-dark(#f3f5f9,#151f35);--card:light-dark(#ffffff,#131c30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Commissioner,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"GFS Didot",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,42px)}h3{font-size:22px;line-height:1.2}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+header{background:var(--deep);color:var(--deepink);position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{font-family:"GFS Didot",serif;font-size:21px;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--och);font-weight:400}
+nav.scroll{display:flex;gap:4px;margin-left:auto}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:rgba(255,255,255,.12);outline:none}
+@media(max-width:820px){.top{flex-wrap:wrap;gap:4px}nav.scroll{margin-left:0;width:100%}}
+.draft{background:var(--och);color:#1b1408;font-size:14px;text-align:center;padding:7px 16px}
+.hero{background:var(--deep);color:var(--deepink)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,58px);margin-bottom:18px}
+.hero p{font-size:17px;max-width:34em;color:#cfd6e4;margin:0 0 22px}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stats div{font-size:14px;color:#b9c2d6}.stats b{display:block;font-family:"GFS Didot",serif;font-size:40px;font-weight:400;color:#fff;line-height:1}
+.shelf{width:100%;height:auto;display:block}
+.shelf .sp{cursor:pointer;transition:transform .25s}.shelf .sp:hover,.shelf .sp:focus{transform:translateY(-8px);outline:none}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#b9c2d6;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.lede{color:var(--mute);max-width:44em;margin:8px 0 0}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+input[type=search],select{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+input[type=search]{flex:1 1 280px}
+label.chk{display:flex;gap:8px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+label.chk input{width:18px;height:18px;accent-color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.count{font-size:14px;color:var(--mute);margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}
+td.yr{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+td .t{font-weight:600}td .m{color:var(--mute);font-size:14px}
+tr.hl{background:color-mix(in srgb,var(--och) 22%,transparent);transition:background 1.5s}
+.st{display:inline-block;font-size:13px;padding:3px 9px;border-radius:99px;white-space:nowrap;font-weight:500}
+.s-full{background:var(--red);color:#fff}.s-abs{background:var(--och);color:#1b1408}.s-prog,.s-site{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.s-miss{border:1px dashed var(--mute);color:var(--mute)}.s-soon{background:var(--deep);color:#fff}
+td a.go{display:inline-flex;align-items:center;min-height:36px;color:var(--red);font-weight:600;text-decoration:none;white-space:nowrap}
+td a.go:hover{text-decoration:underline}
+.empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:10px}
+.alt{background:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .meta{font-size:13px;color:var(--mute)}
+.card a.go{margin-top:auto;color:var(--red);font-weight:600;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.tag{font-size:12px;font-weight:600;color:var(--red)}
+.ev{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ev .d{font-family:"GFS Didot",serif;font-size:30px;line-height:1}.ev .d small{display:block;font-family:Commissioner,sans-serif;font-size:14px;color:var(--mute);margin-top:6px}
+.ev p{margin:6px 0 0;color:var(--mute)}
+@media(max-width:600px){.ev{grid-template-columns:minmax(0,1fr);gap:6px}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.plain{list-style:none;padding:0;margin:14px 0 0}ul.plain li{padding:12px 0;border-bottom:1px solid var(--line)}
+ul.plain li b{display:block}ul.plain li span{color:var(--mute);font-size:15px}
+footer{background:var(--deep);color:#b9c2d6;font-size:14px}
+footer p{margin:0 0 8px;max-width:60em}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line)}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header><div class="top">
+<a class="logo" href="#arxiki">Πύλη Κριτικής <b>Παιδαγωγικής και Εκπαίδευσης</b></a>
+<nav class="scroll" aria-label="Κύρια πλοήγηση">
+<a href="#praktika">Πρακτικά</a><a href="#therina">Θερινά Σχολεία</a><a href="#periodika">Περιοδικά</a><a href="#vivlia">Βιβλία</a><a href="#yliko">Υλικό</a><a href="#ekdiloseis">Εκδηλώσεις</a><a href="#dialogos">Διάλογος</a><a href="#sxetika">Σχετικά</a>
+</nav></div></header>
+<div class="draft">Δοκιμαστική εκδοχή. Τα στοιχεία προέρχονται από δημόσιες πηγές και χρειάζονται έλεγχο από τη συντακτική ομάδα.</div>
+
+<section class="band hero" id="arxiki"><div class="wrap hgrid">
+<div>
+<h1>Πύλη Κριτικής Παιδαγωγικής και Εκπαίδευσης</h1>
+<p>Αρχείο πρακτικών ελληνικών και διεθνών συνεδρίων, περιοδικά, εκπαιδευτικό υλικό και ειδήσεις για εκπαιδευτικούς, ερευνητές και φοιτητές που αναζητούν εναλλακτικές στη νεοφιλελεύθερη εκπαιδευτική πολιτική.</p>
+<div class="stats" id="stats"></div>
+</div>
+<div>
+<svg class="shelf" id="shelf" viewBox="0 0 640 330" role="img" aria-label="Ράφι με τους τόμους των συνεδρίων"></svg>
+<div class="legend"><span><i style="background:#c8402a"></i>Πανελλήνια</span><span><i style="background:#d39a1f"></i>Διεθνή (ICCE)</span><span><i style="background:#5f7fbf"></i>Άλλες συναντήσεις</span><span><i style="border:1px dashed #b9c2d6"></i>Υλικό που αναζητείται</span></div>
+</div>
+</div></section>
+
+<section class="band" id="praktika"><div class="wrap">
+<div class="head"><div><h2>Πρακτικά συνεδρίων</h2>
+<p class="lede">Κάθε συνέδριο με τα στοιχεία της έκδοσης και τον σύνδεσμο προς το υλικό, όπου αυτό είναι ήδη διαθέσιμο online. Για τα κενά του αρχείου ζητείται η συνδρομή των οργανωτών.</p></div></div>
+<div class="tools">
+<input type="search" id="q" placeholder="Αναζήτηση σε τίτλο, θέμα, πόλη, επιμελητές" aria-label="Αναζήτηση">
+<select id="kind" aria-label="Είδος συνεδρίου"><option value="">Όλα τα συνέδρια</option><option value="gr">Πανελλήνια</option><option value="int">Διεθνή (ICCE)</option><option value="oth">Άλλες συναντήσεις</option></select>
+<label class="chk"><input type="checkbox" id="avail"> Μόνο με διαθέσιμο υλικό</label>
+<span class="count" id="count"></span>
+</div>
+<table class="stack" id="tbl"><thead><tr><th>Έτος</th><th>Συνέδριο</th><th>Τόπος</th><th>Υλικό</th><th>Σύνδεσμος</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="empty" id="none" hidden>Δεν βρέθηκαν συνέδρια με αυτά τα κριτήρια.</div>
+</div></section>
+
+<section class="band alt" id="therina"><div class="wrap">
+<div class="head"><div><h2>Θερινά Σχολεία Κριτικής Παιδαγωγικής και Εκπαίδευσης</h2>
+<p class="lede">Οργάνωση: Παιδαγωγικό Τμήμα Δημοτικής Εκπαίδευσης ΑΠΘ (από το 2ο σχολείο μαζί με το Εργαστήριο ΕΠΕρΕφΕ), σε συνεργασία με το ΠΤΔΕ του ΕΚΠΑ και το Department of Applied Linguistics του University of Massachusetts Boston, στο Πανεπιστημιακό Δάσος ΑΠΘ στον Ταξιάρχη Χαλκιδικής. Ακολουθούν συναφή θερινά σχολεία στη Μυτιλήνη.</p></div></div>
+<div class="grid3" id="schools"></div>
+</div></section>
+
+<section class="band" id="periodika"><div class="wrap">
+<div class="head"><div><h2>Περιοδικά</h2><p class="lede">Επιστημονικά περιοδικά ανοιχτής πρόσβασης στο πεδίο. Ο κατάλογος θα συμπληρωθεί.</p></div></div>
+<div class="grid3" id="journals"></div>
+</div></section>
+
+<section class="band alt" id="vivlia"><div class="wrap">
+<div class="head"><div><h2>Βιβλία στα ελληνικά</h2>
+<p class="lede">Ελληνικά έργα και μεταφράσεις για την κριτική παιδαγωγική και την κριτική εκπαίδευση. Η ένδειξη «Εύδοξος» σημαίνει ότι το βιβλίο είναι καταχωρισμένο στον κατάλογο συγγραμμάτων. Όπου λείπει το έτος, θα συμπληρωθεί.</p></div></div>
+<div class="tools">
+<input type="search" id="bq" placeholder="Αναζήτηση σε συγγραφέα, τίτλο, εκδότη" aria-label="Αναζήτηση βιβλίων">
+<select id="bk" aria-label="Είδος βιβλίου"><option value="">Όλα τα βιβλία</option><option value="gr">Ελληνικά έργα</option><option value="tr">Μεταφράσεις</option></select>
+<span class="count" id="bcount"></span>
+</div>
+<table class="stack" id="btbl"><thead><tr><th>Έτος</th><th>Συγγραφέας</th><th>Τίτλος</th><th>Εκδότης</th><th>Είδος</th></tr></thead><tbody id="brows"></tbody></table>
+<div class="empty" id="bnone" hidden>Δεν βρέθηκαν βιβλία με αυτά τα κριτήρια.</div>
+</div></section>
+
+<section class="band" id="yliko"><div class="wrap">
+<div class="head"><div><h2>Εκπαιδευτικό υλικό</h2><p class="lede">Υλικό για τη σχολική τάξη και την εκπαίδευση εκπαιδευτικών, με άδεια ανοιχτής χρήσης. Η συγκέντρωση ξεκινά.</p></div></div>
+<div class="grid3" id="mats"></div>
+</div></section>
+
+<section class="band alt" id="ekdiloseis"><div class="wrap">
+<div class="head"><div><h2>Εκδηλώσεις</h2></div></div>
+<div id="events"></div>
+</div></section>
+
+<section class="band" id="dialogos"><div class="wrap two">
+<div><h2>Χώρος διαλόγου</h2>
+<p class="lede">Θεματικές συζητήσεις με εγγεγραμμένα μέλη και εποπτεία από τη συντακτική ομάδα. Ο χώρος θα ανοίξει όταν οριστούν οι κανόνες συμμετοχής και η ομάδα εποπτείας.</p></div>
+<ul class="plain">
+<li><b>Εκπαιδευτική πολιτική</b><span>Αναλύσεις νομοθεσίας, προγραμμάτων σπουδών και αξιολόγησης</span></li>
+<li><b>Διδακτική πράξη</b><span>Εμπειρίες από την τάξη, σχέδια και αναστοχασμός</span></li>
+<li><b>Θεωρία</b><span>Freire, κοινωνιολογία της γνώσης, φιλοσοφία της εκπαίδευσης</span></li>
+<li><b>Επιστήμη, τεχνολογία και κοινωνία</b><span>STEM, τεχνητή νοημοσύνη και περιβαλλοντική εκπαίδευση από κριτική σκοπιά</span></li>
+</ul>
+</div></section>
+
+<section class="band alt" id="sxetika"><div class="wrap two">
+<div><h2>Σχετικά με την πύλη</h2>
+<p class="lede">Η πύλη συγκεντρώνει σε ένα σημείο την παραγωγή της κριτικής εκπαίδευσης στην Ελλάδα και τη σύνδεσή της με τη διεθνή κοινότητα. Στόχος είναι η διάσωση του υλικού, η ελεύθερη πρόσβαση σε αυτό και η ανάπτυξη της κριτικής συνείδησης στην εκπαιδευτική πράξη.</p></div>
+<ul class="plain">
+<li><b>Ανοιχτή πρόσβαση</b><span>Σύνδεσμοι προς τις πρωτότυπες πηγές, φιλοξενία αρχείων μόνο με γραπτή άδεια</span></li>
+<li><b>Τεκμηρίωση</b><span>Πλήρη βιβλιογραφικά στοιχεία για κάθε τόμο και εισήγηση</span></li>
+<li><b>Συνεισφορά</b><span>Οργανωτές και συγγραφείς μπορούν να προτείνουν υλικό για το αρχείο</span></li>
+<li><b>Επικοινωνία</b><span>Η διεύθυνση επικοινωνίας θα οριστεί από τον φορέα της πύλης</span></li>
+</ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Πύλη Κριτικής Παιδαγωγικής και Εκπαίδευσης, δοκιμαστική εκδοχή, Δεκέμβριος 2026.</p>
+<p>Τα αρχεία των πρακτικών ανήκουν στους εκδότες και στους συγγραφείς τους. Η πύλη παραπέμπει στις πρωτότυπες πηγές.</p>
+</div></footer>
+
+<script>
+{
+const C=[
+{k:'oth',n:'',y:2007,t:'Ημερίδα «Κριτική Παιδαγωγική και Εκπαιδευτικές Πολιτικές: ο ρόλος των εκπαιδευτικών»',th:'',dt:'8 Οκτωβρίου 2007',p:'Θεσσαλονίκη, Διδασκαλείο «Δ. Γληνός»',s:'miss',note:'Ελληνικός τίτλος από αγγλόγλωσσο βιογραφικό, προς επιβεβαίωση'},
+{k:'oth',n:'',y:2012,t:'Διεθνές Συνέδριο «Νέες Τεχνολογίες, Εκπαίδευση για την Αειφόρο Ανάπτυξη και Κριτική Παιδαγωγική»',th:'',dt:'12–15 Ιουνίου 2012',p:'Ρέθυμνο, ΠΤΔΕ Πανεπιστημίου Κρήτης',s:'miss',note:'Ελληνικός τίτλος από αγγλόγλωσσο βιογραφικό, προς επιβεβαίωση'},
+{k:'int',n:'I',y:2011,t:'1ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'',dt:'12–16 Ιουλίου 2011',p:'Αθήνα, ΕΚΠΑ',s:'full',ed:'Επιμ. Κ. Σκορδούλης, D. Hill. Critical Education: Proceedings of the 1st International Conference. Νήσος 2012',note:'Έντυπη έκδοση. Ο σύνδεσμος οδηγεί στο πρόγραμμα',u:'https://blogs.ubc.ca/ross/files/2011/07/Very-Final-Athens-Program-final.pdf',lk:'Πρόγραμμα (PDF)'},
+{k:'int',n:'II',y:2012,t:'2ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'',dt:'10–14 Ιουλίου 2012',p:'Αθήνα, ΠΤΔΕ ΕΚΠΑ και ΕΙΕ',s:'full',ed:'Επιμ. Κ. Σκορδούλης, D. Hill. Critical Education at the Crossroads. Νήσος 2014',note:'Έντυπη έκδοση'},
+{k:'int',n:'III',y:2013,t:'3ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'',p:'Άγκυρα',s:'miss'},
+{k:'int',n:'IV',y:2014,t:'4ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Critical Education in the Era of Crisis',dt:'23–26 Ιουνίου 2014',p:'Θεσσαλονίκη, ΑΠΘ',s:'full',ed:'Επιμ. Γ. Γρόλλιος, Α. Λιάμπας, Π. Παυλίδης. ΠΤΔΕ ΑΠΘ 2015, 2 τόμοι, ηλεκτρονική έκδοση',note:'Αναζητείται ο σύνδεσμος'},
+{k:'int',n:'V',y:2015,t:'5ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Analyze, Educate, Organize. Critical Education for Social and Economic Justice',dt:'15–18 Ιουνίου 2015',p:'Βρότσλαβ, University of Lower Silesia',s:'miss'},
+{k:'int',n:'VI',y:2016,t:'6ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Dialogue, solidarity and resistance against neo-liberalism and neo-conservatism in education',dt:'10–13 Αυγούστου 2016',p:'Λονδίνο, Middlesex University',s:'miss'},
+{k:'int',n:'VII',y:2017,t:'7ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Rethinking Alternatives to Neoliberalism in Education',dt:'28 Ιουνίου – 2 Ιουλίου 2017',p:'Αθήνα, ΕΚΠΑ, ΑΠΘ, Μαράσλειο',s:'full',ed:'Επιμ. P. Gounari, Α. Λιάμπας, Ε. Ντρενογιάννη, Π. Παυλίδης. 2019, 2 τόμοι, ηλεκτρονική έκδοση',note:'Αναζητείται ο σύνδεσμος'},
+{k:'gr',n:'1ο',y:2018,t:'1ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'Η κριτική εκπαίδευση για το σχολείο των κοινωνικών αναγκών',dt:'20–22 Απριλίου 2018',p:'Θεσσαλονίκη, ΑΠΘ',s:'full',ed:'Επιμ. Γ. Κατσιαμπούρα, Α. Λιάμπας, Π. Παυλίδης. ΠΤΔΕ ΑΠΘ 2019',note:'Αναζητείται σύνδεσμος για τα πρακτικά. Ο σύνδεσμος οδηγεί στο πρόγραμμα',u:'https://eled.auth.gr/old/documents/SINEDRIO%20KRITIKIS%20EKPEDEUSIS.pdf',lk:'Πρόγραμμα (PDF)'},
+{k:'int',n:'VIII',y:2018,t:'8ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'',p:'Λονδίνο',s:'miss'},
+{k:'int',n:'IX',y:2019,t:'9ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'',p:'Νάπολη',s:'abs',ed:'Επιμ. D. Hill, P. Vittoria',u:'https://www.iris.unina.it/retrieve/9b9dde76-5b6e-47f3-8f72-84ed3b56e9d9/book-abstract-icce.2019.pdf',lk:'Περιλήψεις (PDF)'},
+{k:'gr',n:'2ο',y:2019,t:'2ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'Η Κριτική Εκπαίδευση για την κοινωνική δικαιοσύνη',dt:'5–7 Απριλίου 2019',p:'Αθήνα, ΠΤΔΕ ΕΚΠΑ',s:'full',ed:'Επιμ. Γ. Γρόλλιος, Γ. Κατσιαμπούρα, Ε. Ντρενογιάννη, Κ. Σκορδούλης. Εκδόσεις Προπομπός, ISBN 978-618-5036-91-1',u:'https://www.eled.auth.gr/wp-content/uploads/2022/05/Abstracts_panellhnio-synedrio-kritikis-ekpeideysis_3.pdf',lk:'Πρακτικά (PDF)',note:'Πρακτικά 2022. Έντυπη έκδοση με δικαιώματα του εκδότη'},
+{k:'int',n:'X',y:2022,t:'10ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Education for Social Emancipation',p:'Θεσσαλονίκη, ΑΠΘ',s:'full',ed:'Επιμ. K. Skordoulis, L. Gioti, A. Laspidou. ΠΤΔΕ ΑΠΘ 2023, ISBN 978-960-243-741-4',u:'https://www.eled.auth.gr/wp-content/uploads/2023/11/Skordoulis-K.-Gioti-L.-Laspidou-A._2023_X-ICCE-Proceedings-ISBN.pdf',lk:'Πρακτικά (PDF)'},
+{k:'gr',n:'3ο',y:2022,t:'3ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'Η Κριτική Εκπαίδευση για την Ελπίδα και την Κοινωνική Χειραφέτηση',p:'Θεσσαλονίκη, ΑΠΘ',note:'4–8 Ιουλίου 2022, μαζί με το 10ο ICCE. Πρακτικά 2023.',s:'full',ed:'Επιμ. Γ. Γρόλλιος, Γ. Κατσιαμπούρα, Χ. Νομικού. ΠΤΔΕ ΑΠΘ, ISBN 978-960-243-735-3',u:'https://www.eled.auth.gr/wp-content/uploads/2023/05/%CE%A0%CF%81%CE%B1%CE%BA%CF%84%CE%B9%CE%BA%CE%AC-3%CE%BF%CF%85-%CE%A0%CE%B1%CE%BD%CE%B5%CE%BB%CE%BB%CE%AE%CE%BD%CE%B9%CE%BF%CF%85-%CE%A3%CF%85%CE%BD%CE%B5%CE%B4%CF%81%CE%AF%CE%BF%CF%85-%CE%9A%CF%81%CE%B9%CF%84%CE%B9%CE%BA%CE%AE%CF%82-%CE%95%CE%BA%CF%80%CE%B1%CE%AF%CE%B4%CE%B5%CF%85%CF%83%CE%B7%CF%82-%CE%A7%CE%A1%CE%A9%CE%9C%CE%91-1.pdf',lk:'Πρακτικά (PDF)'},
+{k:'int',n:'XI',y:2023,t:'Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Critical Adult Education and Learning for Social Change',p:'Μάλτα',s:'abs',u:'https://um.edu.mt/media/um/docs/events/criticaleducation2023/ICECConferenceAbstracts(24-4-23).pdf',lk:'Περιλήψεις (PDF)'},
+{k:'gr',n:'4ο',y:2023,t:'4ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'Η Κριτική Εκπαίδευση στον 21ο αι.: Προκλήσεις και Προτάσεις',dt:'15–17 Δεκεμβρίου 2023',p:'Αθήνα, ΠΤΔΕ ΕΚΠΑ, Μαράσλειο',s:'prog',u:'https://www.pcce.primedu.uoa.gr/wp-content/uploads/Programma-Synedriou.pdf',lk:'Πρόγραμμα (PDF)'},
+{k:'int',n:'XII',y:2024,t:'12ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Revitalizing the Work of Critical Education in an Age of Multidimensional Crisis',p:'Άγκυρα',s:'miss'},
+{k:'int',n:'XIII',y:2025,t:'13ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Critical education in times of war',p:'Θεσσαλονίκη, ΑΠΘ',s:'site',u:'https://icce2025.eled.auth.gr',lk:'Ιστότοπος'},
+{k:'gr',n:'5ο',y:null,t:'5ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'',p:'',s:'miss'},
+{k:'gr',n:'6ο',y:2026,t:'6ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'11–13 Δεκεμβρίου 2026',p:'',s:'soon'}
+];
+const ST={full:'Πλήρη πρακτικά',abs:'Περιλήψεις',prog:'Πρόγραμμα',site:'Ιστότοπος',miss:'Αναζητείται',soon:'Προσεχώς'};
+const has=c=>!!c.u;
+const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const sorted=[...C].sort((a,b)=>(a.y??2025.5)-(b.y??2025.5)||(a.k>b.k?1:-1));
+sorted.forEach((c,i)=>c.id='c'+i);
+
+const st=document.getElementById('stats');
+st.innerHTML=`<div><b>${C.length}</b>συνέδρια στο ευρετήριο</div><div><b>${C.filter(has).length}</b>με υλικό online</div><div><b>${C.filter(c=>c.s==='miss').length}</b>κενά του αρχείου</div>`;
+
+const svg=document.getElementById('shelf');
+{
+let x=24,out='';const base=290;
+sorted.forEach((c,i)=>{
+ const w=c.s==='full'?36:28,h=150+((i*37)%70)+(c.s==='full'?30:0);
+ const col=c.k==='gr'?'#c8402a':c.k==='oth'?'#5f7fbf':'#d39a1f',miss=c.s==='miss'||c.s==='soon';
+ const fill=miss?'none':col,stroke=miss?'#9fabc4':'rgba(0,0,0,.25)';
+ const lab=(c.k==='gr'?c.n:c.k==='oth'?'':'ICCE '+c.n)+(c.y?'  '+c.y:'');
+ out+=`<g class="sp" tabindex="0" data-id="${c.id}" role="button" aria-label="${esc(c.t)}"><title>${esc(c.t)}</title>
+ <rect x="${x}" y="${base-h}" width="${w}" height="${h}" rx="2" fill="${fill}" stroke="${stroke}" ${miss?'stroke-dasharray="4 4"':''}/>
+ ${miss?'':`<rect x="${x}" y="${base-h}" width="5" height="${h}" fill="rgba(255,255,255,.18)"/><rect x="${x}" y="${base-h+14}" width="${w}" height="3" fill="rgba(0,0,0,.18)"/>`}
+ <text x="${x+w/2+4}" y="${base-12}" transform="rotate(-90 ${x+w/2+4} ${base-12})" font-family="Commissioner,sans-serif" font-size="12" font-weight="600" fill="${miss?'#b9c2d6':(c.k==='int'?'#1b1408':'#fff')}">${esc(lab)}</text></g>`;
+ x+=w+4;
+});
+out+=`<rect x="8" y="${base}" width="${Math.max(x,620)}" height="10" fill="#0b1328"/><rect x="8" y="${base+10}" width="${Math.max(x,620)}" height="14" fill="#2a3a63"/>`;
+svg.setAttribute('viewBox',`0 0 ${Math.max(x+16,640)} 330`);
+svg.innerHTML=out;
+const go=id=>{location.hash='praktika';const r=document.getElementById(id);if(!r){q.value='';kind.value='';avail.checked=false;render();}
+ setTimeout(()=>{const t=document.getElementById(id);if(!t)return;t.scrollIntoView({block:'center'});t.classList.add('hl');setTimeout(()=>t.classList.remove('hl'),1600)},60)};
+svg.addEventListener('click',e=>{const g=e.target.closest('.sp');if(g)go(g.dataset.id)});
+svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.sp');if(g){e.preventDefault();go(g.dataset.id)}}});
+}
+
+const q=document.getElementById('q'),kind=document.getElementById('kind'),avail=document.getElementById('avail');
+function render(){
+ const s=q.value.trim().toLowerCase();
+ const list=sorted.filter(c=>(!kind.value||c.k===kind.value)&&(!avail.checked||has(c))&&(!s||[c.t,c.th,c.p,c.ed,c.y,c.dt].join(' ').toLowerCase().includes(s)));
+ document.getElementById('rows').innerHTML=list.map(c=>`<tr id="${c.id}">
+ <td class="yr">${c.y??'—'}</td>
+ <td><div class="t">${esc(c.t)}</div>${c.th?`<div class="m">${esc(c.th)}</div>`:''}${c.dt?`<div class="m">${esc(c.dt)}</div>`:''}${c.ed?`<div class="m">${esc(c.ed)}</div>`:''}${c.note?`<div class="m">${esc(c.note)}</div>`:''}</td>
+ <td>${esc(c.p)}</td>
+ <td><span class="st s-${c.s}">${ST[c.s]}</span></td>
+ <td>${c.u?`<a class="go" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.lk)} →</a>`:''}</td></tr>`).join('');
+ document.getElementById('none').hidden=list.length>0;
+ document.getElementById('tbl').hidden=list.length===0;
+ document.getElementById('count').textContent=list.length+' από '+C.length;
+}
+[q,kind,avail].forEach(el=>el.addEventListener('input',render));
+render();
+
+const B=[
+{y:2002,a:'Γ. Γρόλλιος, Χ. Τζήκας',t:'Ηγεμονία, παιδαγωγική και εκπαιδευτική πολιτική. Το περιοδικό «Επιστημονικό Βήμα του Δασκάλου» (1953-1967)',p:'Μεταίχμιο',k:'gr',n:'Τίτλος από αγγλόγλωσσο βιογραφικό, προς επιβεβαίωση.'},
+{y:2005,a:'Γιώργος Γρόλλιος',t:'Ιδεολογία, παιδαγωγική και εκπαιδευτική πολιτική: Λόγος και πράξη των ευρωπαϊκών προγραμμάτων για την εκπαίδευση',p:'Gutenberg',k:'gr',n:'Υπότιτλος από αγγλόγλωσσο βιογραφικό, προς επιβεβαίωση.'},
+{y:2011,a:'Γιώργος Γρόλλιος',t:'Προοδευτική εκπαίδευση και αναλυτικό πρόγραμμα',p:'Επίκεντρο',k:'gr'},
+{y:2022,a:'Περικλής Παυλίδης',t:'Το έργο των εκπαιδευτικών στην «κοινωνία της γνώσης»',p:'ΚΨΜ',k:'gr'},
+{y:1974,a:'Paulo Freire',t:'Η αγωγή του καταπιεζόμενου',p:'Κέδρος',k:'tr',n:'Μτφ. Γ. Κρητικός, εισαγωγή Θ. Γέρου. Επανεκτυπώσεις έως σήμερα.'},
+{y:1986,a:'Michael W. Apple',t:'Ιδεολογία και αναλυτικά προγράμματα',p:'Παρατηρητής',k:'tr',n:'Μτφ. Τ. Δαρβέρης. Νεότερη έκδοση: Επίκεντρο, ISBN 9789606647017.',ev:1},
+{y:1993,a:'Michael W. Apple',t:'Εκπαίδευση και εξουσία',p:'Επίκεντρο',k:'tr',n:'ISBN 9789606647024.',ev:1},
+{y:2003,a:'Γ. Γρόλλιος, Ρ. Καρανταΐδου, Δ. Κορομπόκης, Χ. Κοτίνης, Α. Λιάμπας',t:'Γραμματισμός και συνειδητοποίηση: Μια παιδαγωγική προσέγγιση με βάση τη θεωρία του Paulo Freire',p:'Μεταίχμιο',k:'gr',n:'Διδασκαλίες στο σχολείο μεταναστών «Οδυσσέας», Θεσσαλονίκη. ISBN 9789603755036.',ev:1},
+{y:2005,a:'Γιώργος Γρόλλιος',t:'Ο Paulo Freire και το Αναλυτικό Πρόγραμμα',p:'Βάνιας',k:'gr',n:'ISBN 9602881356.',ev:1},
+{y:2010,a:'Γ. Γρόλλιος, Π. Γούναρη (επιμ.)',t:'Κριτική Παιδαγωγική',p:'Gutenberg',k:'gr',n:'Συλλογικός τόμος.'},
+{y:2013,a:'Peter McLaren, Ramin Farahmandpur',t:'Για μια Παιδαγωγική της Αντίστασης',p:'Τόπος',k:'tr',n:'Επιμέλεια Κ. Σκορδούλης.'},
+{y:2014,a:'K. Skordoulis, D. Hill (eds.)',t:'Critical Education at the Crossroads',p:'Νήσος',k:'gr',n:'Πρακτικά του 2ου Διεθνούς Συνεδρίου Κριτικής Εκπαίδευσης. Αγγλόγλωσσος τόμος από ελληνικό εκδότη, 370 σ.'},
+{y:2016,a:'Γ. Γρόλλιος, Π. Γούναρη',t:'Απελευθερωτική και Κριτική Παιδαγωγική στην Ελλάδα',p:'Gutenberg',k:'gr'},
+{y:2021,a:'M. Q. Patton (επιμ.), Θ. Καραλής (επιμ. ελλ. έκδοσης)',t:'Η παιδαγωγική της αξιολόγησης',p:'ΙΝΕ ΓΣΕΕ',k:'tr',n:'Η αξιολόγηση υπό το πρίσμα του έργου του Freire. ISBN 978-618-5483-35-7.'},
+{y:null,a:'Paulo Freire',t:'Παιδαγωγική της Ελπίδας',p:'Κ. Θ. Μπαμπαλής',k:'tr',n:'ISBN 9789606460227.',ev:1},
+{y:null,a:'Paulo Freire',t:'Παιδαγωγική της Αυτονομίας',p:'Κ. Θ. Μπαμπαλής',k:'tr',n:'ISBN 9789606460210.',ev:1},
+{y:null,a:'Paulo Freire, Ana Maria Araújo Freire, Walter de Oliveira',t:'Παιδαγωγική της Αλληλεγγύης',p:'Επίκεντρο',k:'tr',n:'ISBN 9789604589937.',ev:1},
+{y:2006,a:'Paulo Freire',t:'Δέκα επιστολές προς εκείνους που τολμούν να διδάσκουν',p:'Επίκεντρο',k:'tr',n:'Επιμέλεια και πρόλογος Α. Λιάμπας. ISBN 9789606647918.',ev:1},
+{y:null,a:'Ira Shor, Paulo Freire',t:'Απελευθερωτική παιδαγωγική',p:'Μεταίχμιο',k:'tr',n:'ISBN 9789605011994.',ev:1},
+{y:null,a:'Henry A. Giroux',t:'Για την κριτική παιδαγωγική',p:'Δάρδανος',k:'tr',n:'ISBN 9789600125191.',ev:1},
+{y:null,a:'Antonia Darder',t:'Η Αγωγή των Καταπιεσμένων του Paulo Freire',p:'Δάρδανος',k:'tr',n:'Μτφ. και επιστ. επιμ. Γ. Κουλαουζίδης. ISBN 9789600126624.',ev:1},
+{y:null,a:'K. Hernandez, S. Cronin, E. Lopez (επιστ. επιμ. Α. Χουρδάκης)',t:'Συλλογή κειμένων της Antonia Darder για τη ζωή και το έργο της στην Κριτική Παιδαγωγική',p:'Κ. Θ. Μπαμπαλής',k:'tr',n:'ISBN 9789609539517.',ev:1},
+{y:null,a:'Michael W. Apple (επιστ. επιμ. Π. Καλογιαννάκη, Ν. Παπαδάκης, Μ. Δρακάκη)',t:'Εξουσία, πολιτική και πρακτική στην κριτική εκπαίδευση',p:'Σιδέρης',k:'tr',n:'ISBN 9789600809374.',ev:1},
+{y:null,a:'Michael W. Apple',t:'Εκσυγχρονισμός και συντηρητισμός στην εκπαίδευση',p:'Μεταίχμιο',k:'tr',n:'ISBN 9789603754206.',ev:1},
+{y:2008,a:'Michael W. Apple',t:'Επίσημη γνώση',p:'Επίκεντρο',k:'tr',n:'Εισαγωγή Γ. Γρόλλιος. ISBN 9789604581696.',ev:1}
+];
+document.getElementById('stats').insertAdjacentHTML('beforeend',`<div><b>${B.length}</b>βιβλία στα ελληνικά</div>`);
+const BK={gr:'Ελληνικό έργο',tr:'Μετάφραση'};
+const bq=document.getElementById('bq'),bk=document.getElementById('bk');
+function brender(){
+ const s=bq.value.trim().toLowerCase();
+ const list=B.filter(b=>(!bk.value||b.k===bk.value)&&(!s||[b.a,b.t,b.p,b.n,b.y].join(' ').toLowerCase().includes(s))).sort((x,z)=>(x.y??9999)-(z.y??9999)||x.a.localeCompare(z.a,'el'));
+ document.getElementById('brows').innerHTML=list.map(b=>`<tr><td class="yr">${b.y??'—'}</td><td>${esc(b.a)}</td><td><div class="t">${esc(b.t)}</div>${b.n?`<div class="m">${esc(b.n)}</div>`:''}${b.ev?'<div class="m"><span class="st s-prog">Εύδοξος</span></div>':''}</td><td>${esc(b.p||'—')}</td><td>${BK[b.k]}</td></tr>`).join('');
+ document.getElementById('bnone').hidden=list.length>0;
+ document.getElementById('btbl').hidden=list.length===0;
+ document.getElementById('bcount').textContent=list.length+' από '+B.length;
+}
+[bq,bk].forEach(el=>el.addEventListener('input',brender));
+brender();
+
+const S=[
+{n:'1ο',d:'8–12 Ιουνίου 2016',c:'Απελευθερωτική εκπαίδευση και αναλυτικό πρόγραμμα, δυναμική αξιολόγηση και μάθηση, κοινωνική σημασία της εκπαίδευσης, κρίση και κριτικός γραμματισμός, κριτική παιδαγωγική και γνώση, ψηφιακός γραμματισμός, φύλο και κριτική παιδαγωγική.',u:'https://cprp.eled.auth.gr/wordpress_1/',u2:'https://cprp.eled.auth.gr/wordpress_1/wp-content/uploads/2020/08/1oSxoleio.pdf'},
+{n:'2ο',d:'18–24 Σεπτεμβρίου 2017',u:'https://cprp.eled.auth.gr/wordpress_2/'},
+{n:'3ο',d:'20–26 Ιουνίου 2018',u:'https://cprp.eled.auth.gr/wordpress_3/'},
+{n:'4ο',d:'24–28 Ιουνίου 2019',u:'https://cprp.eled.auth.gr/wordpress/'},
+{n:'2ο',tag:'Μυτιλήνη',ttl:'Θερινό Σχολείο «Κοινωνική τάξη, σχολείο και κοινωνική αναπαραγωγή»',d:'1–6 Ιουλίου 2014',c:'Τμήμα Κοινωνιολογίας Πανεπιστημίου Αιγαίου και ΠΤΔΕ ΑΠΘ.'},
+{n:'3ο',tag:'Μυτιλήνη',ttl:'Θερινό Σχολείο «Κοινωνική τάξη, σχολείο και κοινωνική αναπαραγωγή»',d:'1–6 Ιουλίου 2015',c:'Τμήμα Κοινωνιολογίας Πανεπιστημίου Αιγαίου και ΠΤΔΕ ΑΠΘ.'}
+];
+document.getElementById('schools').innerHTML=S.map(x=>`<article class="card"><span class="tag">${esc(x.tag||'Ταξιάρχης Χαλκιδικής')}</span><h3>${esc(x.n)} ${esc(x.ttl||'Θερινό Σχολείο')}</h3><p><b style="color:var(--ink)">${esc(x.d)}</b></p>${x.c?`<p>${esc(x.c)}</p>`:'<p>Το πρόγραμμα μαθημάτων βρίσκεται στον ιστότοπο του σχολείου.</p>'}${x.u2?`<a class="go" href="${esc(x.u2)}" target="_blank" rel="noopener">Αφίσα (PDF) →</a>`:''}${x.u?`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">Ιστότοπος →</a>`:''}</article>`).join('');
+
+const J=[
+{n:'Κριτική Εκπαίδευση',tag:'Ελληνικό',d:'Περιοδικό του κινήματος της Κριτικής Εκπαίδευσης. Συντονιστές έκδοσης: Κ. Σκορδούλης, Γ. Γρόλλιος.',m:'ΕΚΠΑ, πλατφόρμα ηλεκτρονικών περιοδικών',u:'http://epub.lib.uoa.gr/index.php/kritekp/index'},
+{n:'Journal for Critical Education Policy Studies (JCEPS)',tag:'Διεθνές',d:'Περιοδικό για την κριτική ανάλυση της εκπαιδευτικής πολιτικής.',m:'Φιλοξενείται στην πλατφόρμα του ΕΚΠΑ',u:'https://epub.lib.uoa.gr/index.php/jceps'},
+{n:'Critical Education',tag:'Διεθνές',d:'Περιοδικό με κρίση, ανοιχτής πρόσβασης χωρίς τέλη δημοσίευσης, από το 2010. Άδεια CC BY.',m:'Institute for Critical Education Studies, UBC, ISSN 1920-4175',u:'https://ices.library.ubc.ca/index.php/criticaled'}
+];
+document.getElementById('journals').innerHTML=J.map(j=>`<article class="card"><span class="tag">${esc(j.tag)}</span><h3>${esc(j.n)}</h3><p>${esc(j.d)}</p><span class="meta">${esc(j.m)}</span><a class="go" href="${esc(j.u)}" target="_blank" rel="noopener">Μετάβαση στο περιοδικό →</a></article>`).join('');
+
+const M=[['Σχέδια μαθημάτων','Διδακτικές προτάσεις για όλες τις βαθμίδες'],['Κείμενα και μεταφράσεις','Βασικά κείμενα της κριτικής παιδαγωγικής στα ελληνικά'],['Οπτικοακουστικό υλικό','Βιντεοσκοπημένες εισηγήσεις και διαλέξεις'],['Βιβλιογραφίες','Θεματικοί κατάλογοι με επαληθευμένες αναφορές'],['Εκπαίδευση εκπαιδευτικών','Υλικό για προπτυχιακά μαθήματα και επιμόρφωση']];
+document.getElementById('mats').innerHTML=M.map(m=>`<article class="card"><h3>${esc(m[0])}</h3><p>${esc(m[1])}</p><span class="meta">Υπό συγκέντρωση</span></article>`).join('');
+
+const E=[
+{d:'11–13',m:'Δεκ. 2026',t:'6ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',p:'Το πρόγραμμα θα αναρτηθεί σύντομα.'},
+{d:'1–5',m:'Ιουλ. 2025',t:'13ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',p:'Critical education in times of war. Πύργος Εκπαίδευσης, ΑΠΘ.',u:'https://icce2025.eled.auth.gr'},
+{d:'29',m:'Ιουν. 2025',t:'International Workshop on Critical Education 2025',p:'ΠΤΔΕ ΕΚΠΑ, Μαράσλειο.',u:'https://iwce.primedu.uoa.gr/'}
+];
+document.getElementById('events').innerHTML=E.map(e=>`<div class="ev"><div class="d">${esc(e.d)}<small>${esc(e.m)}</small></div><div><h3>${esc(e.t)}</h3><p>${esc(e.p)}${e.u?` <a href="${esc(e.u)}" target="_blank" rel="noopener">Ιστότοπος</a>`:''}</p></div></div>`).join('');
+}
+</script>
+</body>
+</html>

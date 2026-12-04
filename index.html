@@ -63,7 +63,7 @@ td.yr{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 td .t{font-weight:600}td .m{color:var(--mute);font-size:14px}
 tr.hl{background:color-mix(in srgb,var(--och) 22%,transparent);transition:background 1.5s}
 .st{display:inline-block;font-size:13px;padding:3px 9px;border-radius:99px;white-space:nowrap;font-weight:500}
-.s-full{background:var(--red);color:#fff}.s-abs{background:var(--och);color:#1b1408}.s-prog,.s-site{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.s-full,.s-sel{background:var(--red);color:#fff}.s-abs{background:var(--och);color:#1b1408}.s-prog,.s-site{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .s-miss{border:1px dashed var(--mute);color:var(--mute)}.s-soon{background:var(--deep);color:#fff}
 td a.go{display:inline-flex;align-items:center;min-height:36px;color:var(--red);font-weight:600;text-decoration:none;white-space:nowrap}
 td a.go:hover{text-decoration:underline}
@@ -189,23 +189,24 @@ const C=[
 {k:'int',n:'II',y:2012,t:'2ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'',dt:'10–14 Ιουλίου 2012',p:'Αθήνα, ΠΤΔΕ ΕΚΠΑ και ΕΙΕ',s:'full',ed:'Επιμ. Κ. Σκορδούλης, D. Hill. Critical Education at the Crossroads. Νήσος 2014',note:'Έντυπη έκδοση'},
 {k:'int',n:'III',y:2013,t:'3ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'',p:'Άγκυρα',s:'miss'},
 {k:'int',n:'IV',y:2014,t:'4ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Critical Education in the Era of Crisis',dt:'23–26 Ιουνίου 2014',p:'Θεσσαλονίκη, ΑΠΘ',s:'full',ed:'Επιμ. Γ. Γρόλλιος, Α. Λιάμπας, Π. Παυλίδης. ΠΤΔΕ ΑΠΘ 2015, 2 τόμοι, ηλεκτρονική έκδοση',note:'Αναζητείται ο σύνδεσμος'},
-{k:'int',n:'V',y:2015,t:'5ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Analyze, Educate, Organize. Critical Education for Social and Economic Justice',dt:'15–18 Ιουνίου 2015',p:'Βρότσλαβ, University of Lower Silesia',s:'miss'},
+{k:'int',n:'V',y:2015,t:'5ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Analyze, Educate, Organize. Critical Education for Social and Economic Justice',dt:'15–18 Ιουνίου 2015',p:'Βρότσλαβ, University of Lower Silesia',s:'sel',ed:'Προσκεκλημένες ομιλίες: L. Rasinski, D. Hill, K. Skordoulis (eds.), Marxism and Education: International Perspectives on Theory and Action. Routledge 2018'},
 {k:'int',n:'VI',y:2016,t:'6ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Dialogue, solidarity and resistance against neo-liberalism and neo-conservatism in education',dt:'10–13 Αυγούστου 2016',p:'Λονδίνο, Middlesex University',s:'miss'},
 {k:'int',n:'VII',y:2017,t:'7ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Rethinking Alternatives to Neoliberalism in Education',dt:'28 Ιουνίου – 2 Ιουλίου 2017',p:'Αθήνα, ΕΚΠΑ, ΑΠΘ, Μαράσλειο',s:'full',ed:'Επιμ. P. Gounari, Α. Λιάμπας, Ε. Ντρενογιάννη, Π. Παυλίδης. 2019, 2 τόμοι, ηλεκτρονική έκδοση',note:'Αναζητείται ο σύνδεσμος'},
 {k:'gr',n:'1ο',y:2018,t:'1ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'Η κριτική εκπαίδευση για το σχολείο των κοινωνικών αναγκών',dt:'20–22 Απριλίου 2018',p:'Θεσσαλονίκη, ΑΠΘ',s:'full',ed:'Επιμ. Γ. Κατσιαμπούρα, Α. Λιάμπας, Π. Παυλίδης. ΠΤΔΕ ΑΠΘ 2019',note:'Αναζητείται σύνδεσμος για τα πρακτικά. Ο σύνδεσμος οδηγεί στο πρόγραμμα',u:'https://eled.auth.gr/old/documents/SINEDRIO%20KRITIKIS%20EKPEDEUSIS.pdf',lk:'Πρόγραμμα (PDF)'},
 {k:'int',n:'VIII',y:2018,t:'8ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Critical Education and Activism Against Neoliberalism/Authoritarian Conservatism in Education, State and Society',dt:'25–28 Ιουλίου 2018',p:'Λονδίνο',s:'miss'},
-{k:'int',n:'IX',y:2019,t:'9ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Resistance and Praxis against Populism, Sexism and Racism',dt:'3–6 Ιουνίου 2019',p:'Νάπολη',s:'abs',ed:'Επιμ. D. Hill, P. Vittoria',u:'https://www.iris.unina.it/retrieve/9b9dde76-5b6e-47f3-8f72-84ed3b56e9d9/book-abstract-icce.2019.pdf',lk:'Περιλήψεις (PDF)'},
+{k:'int',n:'IX',y:2019,t:'9ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Resistance and Praxis against Populism, Sexism and Racism',dt:'3–6 Ιουλίου 2019',p:'Νάπολη',s:'abs',ed2:'Προσκεκλημένες ομιλίες: P. Vittoria, D. Hill (Eds.), «O Bella Ciao. Critical education as resistance against populism, sexism, racism», Educazione Aperta 6/2019',u2:'https://www.iris.unina.it/retrieve/ca2ddfce-15ff-4f6a-87c6-7fa2afdbd32c/congresso.pdf',lk2:'Educazione Aperta (PDF)',ed:'Επιμ. D. Hill, P. Vittoria',u:'https://www.iris.unina.it/retrieve/9b9dde76-5b6e-47f3-8f72-84ed3b56e9d9/book-abstract-icce.2019.pdf',lk:'Περιλήψεις (PDF)'},
 {k:'gr',n:'2ο',y:2019,t:'2ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'Η Κριτική Εκπαίδευση για την κοινωνική δικαιοσύνη',dt:'5–7 Απριλίου 2019',p:'Αθήνα, ΠΤΔΕ ΕΚΠΑ',s:'full',ed:'Επιμ. Γ. Γρόλλιος, Γ. Κατσιαμπούρα, Ε. Ντρενογιάννη, Κ. Σκορδούλης. Εκδόσεις Προπομπός, ISBN 978-618-5036-91-1',u:'https://www.eled.auth.gr/wp-content/uploads/2022/05/Abstracts_panellhnio-synedrio-kritikis-ekpeideysis_3.pdf',lk:'Πρακτικά (PDF)',note:'Ηλεκτρονικά πρακτικά στον ιστότοπο του ΠΤΔΕ ΑΠΘ (446 σ.) και έντυπη έκδοση από τον Προπομπό'},
 {k:'int',n:'X',y:2022,t:'10ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Education for Social Emancipation',p:'Θεσσαλονίκη, ΑΠΘ',s:'full',ed:'Επιμ. K. Skordoulis, L. Gioti, A. Laspidou. ΠΤΔΕ ΑΠΘ 2023, ISBN 978-960-243-741-4',u:'https://www.eled.auth.gr/wp-content/uploads/2023/11/Skordoulis-K.-Gioti-L.-Laspidou-A._2023_X-ICCE-Proceedings-ISBN.pdf',lk:'Πρακτικά (PDF)'},
 {k:'gr',n:'3ο',y:2022,t:'3ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'Η Κριτική Εκπαίδευση για την Ελπίδα και την Κοινωνική Χειραφέτηση',p:'Θεσσαλονίκη, ΑΠΘ',note:'4–8 Ιουλίου 2022, μαζί με το 10ο ICCE. Πρακτικά 2023.',s:'full',ed:'Επιμ. Γ. Γρόλλιος, Γ. Κατσιαμπούρα, Χ. Νομικού. ΠΤΔΕ ΑΠΘ, ISBN 978-960-243-735-3',u:'https://www.eled.auth.gr/wp-content/uploads/2023/05/%CE%A0%CF%81%CE%B1%CE%BA%CF%84%CE%B9%CE%BA%CE%AC-3%CE%BF%CF%85-%CE%A0%CE%B1%CE%BD%CE%B5%CE%BB%CE%BB%CE%AE%CE%BD%CE%B9%CE%BF%CF%85-%CE%A3%CF%85%CE%BD%CE%B5%CE%B4%CF%81%CE%AF%CE%BF%CF%85-%CE%9A%CF%81%CE%B9%CF%84%CE%B9%CE%BA%CE%AE%CF%82-%CE%95%CE%BA%CF%80%CE%B1%CE%AF%CE%B4%CE%B5%CF%85%CF%83%CE%B7%CF%82-%CE%A7%CE%A1%CE%A9%CE%9C%CE%91-1.pdf',lk:'Πρακτικά (PDF)'},
-{k:'int',n:'XI',y:2023,t:'Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Critical Adult Education and Learning for Social Change',p:'Μάλτα',s:'abs',u:'https://um.edu.mt/media/um/docs/events/criticaleducation2023/ICECConferenceAbstracts(24-4-23).pdf',lk:'Περιλήψεις (PDF)'},
+{k:'int',n:'XI',y:2023,t:'Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Critical Adult Education and Learning for Social Change',dt:'9–12 Μαΐου 2023',p:'Μάλτα',s:'abs',u:'https://um.edu.mt/media/um/docs/events/criticaleducation2023/ICECConferenceAbstracts(24-4-23).pdf',lk:'Περιλήψεις (PDF)'},
 {k:'gr',n:'4ο',y:2023,t:'4ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'Η Κριτική Εκπαίδευση στον 21ο αι.: Προκλήσεις και Προτάσεις',dt:'15–17 Δεκεμβρίου 2023',p:'Αθήνα, ΠΤΔΕ ΕΚΠΑ, Μαράσλειο',s:'full',ed:'Επιμ. Γ. Κατσιαμπούρα, Γ. Γρόλλιος, Κ. Σκορδούλης. Προπομπός 2025, 539 σ.',note:'Έντυπη έκδοση. Ο σύνδεσμος οδηγεί στο πρόγραμμα',u:'https://www.pcce.primedu.uoa.gr/wp-content/uploads/Programma-Synedriou.pdf',lk:'Πρόγραμμα (PDF)'},
-{k:'int',n:'XII',y:2024,t:'12ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Revitalizing the Work of Critical Education in an Age of Multidimensional Crisis',p:'Άγκυρα',s:'miss'},
+{k:'int',n:'XII',y:2024,t:'12ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Revitalizing the Work of Critical Education in an Age of Multidimensional Crisis',dt:'3–6 Ιουλίου 2024',p:'Άγκυρα, Ankara University',s:'miss'},
 {k:'int',n:'XIII',y:2025,t:'13ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'Critical education in times of war',p:'Θεσσαλονίκη, ΑΠΘ',s:'site',u:'https://icce2025.eled.auth.gr',lk:'Ιστότοπος'},
+{k:'int',n:'XIV',y:2026,t:'14ο Διεθνές Συνέδριο Κριτικής Εκπαίδευσης',th:'',dt:'2–5 Ιουλίου 2026',p:'Σμύρνη, Alsancak Tarihi Havagazı Fabrikası',s:'miss'},
 {k:'gr',n:'5ο',y:null,t:'5ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'',p:'',s:'miss'},
 {k:'gr',n:'6ο',y:2026,t:'6ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',th:'11–13 Δεκεμβρίου 2026',p:'',s:'soon'}
 ];
-const ST={full:'Πλήρη πρακτικά',abs:'Περιλήψεις',prog:'Πρόγραμμα',site:'Ιστότοπος',miss:'Αναζητείται',soon:'Προσεχώς'};
+const ST={full:'Πλήρη πρακτικά',sel:'Επιλεγμένες εισηγήσεις',abs:'Περιλήψεις',prog:'Πρόγραμμα',site:'Ιστότοπος',miss:'Αναζητείται',soon:'Προσεχώς'};
 const has=c=>!!c.u;
 const esc=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const sorted=[...C].sort((a,b)=>(a.y??2025.5)-(b.y??2025.5)||(a.k>b.k?1:-1));
@@ -240,13 +241,13 @@ svg.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.ta
 const q=document.getElementById('q'),kind=document.getElementById('kind'),avail=document.getElementById('avail');
 function render(){
  const s=q.value.trim().toLowerCase();
- const list=sorted.filter(c=>(!kind.value||c.k===kind.value)&&(!avail.checked||has(c))&&(!s||[c.t,c.th,c.p,c.ed,c.y,c.dt].join(' ').toLowerCase().includes(s)));
+ const list=sorted.filter(c=>(!kind.value||c.k===kind.value)&&(!avail.checked||has(c))&&(!s||[c.t,c.th,c.p,c.ed,c.ed2,c.y,c.dt].join(' ').toLowerCase().includes(s)));
  document.getElementById('rows').innerHTML=list.map(c=>`<tr id="${c.id}">
  <td class="yr">${c.y??'—'}</td>
- <td><div class="t">${esc(c.t)}</div>${c.th?`<div class="m">${esc(c.th)}</div>`:''}${c.dt?`<div class="m">${esc(c.dt)}</div>`:''}${c.ed?`<div class="m">${esc(c.ed)}</div>`:''}${c.note?`<div class="m">${esc(c.note)}</div>`:''}</td>
+ <td><div class="t">${esc(c.t)}</div>${c.th?`<div class="m">${esc(c.th)}</div>`:''}${c.dt?`<div class="m">${esc(c.dt)}</div>`:''}${c.ed?`<div class="m">${esc(c.ed)}</div>`:''}${c.ed2?`<div class="m">${esc(c.ed2)}</div>`:''}${c.note?`<div class="m">${esc(c.note)}</div>`:''}</td>
  <td>${esc(c.p)}</td>
  <td><span class="st s-${c.s}">${ST[c.s]}</span></td>
- <td>${c.u?`<a class="go" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.lk)} →</a>`:''}</td></tr>`).join('');
+ <td>${c.u?`<a class="go" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.lk)} →</a>`:''}${c.u2?`<br><a class="go" href="${esc(c.u2)}" target="_blank" rel="noopener">${esc(c.lk2)} →</a>`:''}</td></tr>`).join('');
  document.getElementById('none').hidden=list.length>0;
  document.getElementById('tbl').hidden=list.length===0;
  document.getElementById('count').textContent=list.length+' από '+C.length;
@@ -255,6 +256,7 @@ function render(){
 render();
 
 const B=[
+{y:2018,a:'Γ. Γρόλλιος, Χ. Τζήκας (επιμ.)',t:'Ιστορικές, Κοινωνικές και Πολιτικές Διαστάσεις της Εκπαίδευσης. Τιμητικός Τόμος στη Μνήμη του Καθηγητή Σπύρου Ράση',p:'Παπαζήσης',k:'gr',n:'292 σ.'},
 {y:2011,a:'S. Ball, D. Youdell',t:'Η Κρυφή Ιδιωτικοποίηση της Δημόσιας Εκπαίδευσης',p:'ΙΠΕΜ-ΔΟΕ',k:'tr',n:'Επιμέλεια μετάφρασης Γ. Γρόλλιος.'},
 {y:2020,a:'Wayne Au',t:'Άνισες Βάσει Σχεδίου: Οι Εξετάσεις Υψηλών Απαιτήσεων και η Τυποποίηση της Ανισότητας',p:'Gutenberg',k:'tr',n:'Επιμ. Γ. Γρόλλιος, Π. Γούναρη, μτφ. Μ. Γρόλλιου.'},
 {y:2024,a:'Γιώργος Γρόλλιος',t:'Τα προγράμματα σπουδών του Δημοτικού Σχολείου 2003-2021',p:'Gutenberg',k:'gr'},

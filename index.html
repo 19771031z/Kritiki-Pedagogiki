@@ -91,14 +91,14 @@ footer p{margin:0 0 8px;max-width:60em}
 <header><div class="top">
 <a class="logo" href="#arxiki">Πύλη Κριτικής <b>Παιδαγωγικής και Εκπαίδευσης</b></a>
 <nav class="scroll" aria-label="Κύρια πλοήγηση">
-<a href="#praktika">Πρακτικά</a><a href="#therina">Θερινά Σχολεία</a><a href="#periodika">Περιοδικά</a><a href="#vivlia">Βιβλία</a><a href="#yliko">Υλικό</a><a href="#ekdiloseis">Εκδηλώσεις</a><a href="#dialogos">Διάλογος</a><a href="#sxetika">Σχετικά</a>
+<a href="#praktika">Πρακτικά</a><a href="#therina">Θερινά Σχολεία</a><a href="#periodika">Περιοδικά</a><a href="#vivlia">Βιβλία</a><a href="#didaktorika">Διδακτορικά</a><a href="#ekdiloseis">Εκδηλώσεις</a><a href="#dialogos">Διάλογος</a><a href="#sxetika">Σχετικά</a>
 </nav></div></header>
 <div class="draft">Δοκιμαστική εκδοχή. Τα στοιχεία προέρχονται από δημόσιες πηγές και χρειάζονται έλεγχο από τη συντακτική ομάδα.</div>
 
 <section class="band hero" id="arxiki"><div class="wrap hgrid">
 <div>
 <h1>Πύλη Κριτικής Παιδαγωγικής και Εκπαίδευσης</h1>
-<p>Αρχείο πρακτικών ελληνικών και διεθνών συνεδρίων, περιοδικά, εκπαιδευτικό υλικό και ειδήσεις για εκπαιδευτικούς, ερευνητές και φοιτητές που αναζητούν εναλλακτικές στη νεοφιλελεύθερη εκπαιδευτική πολιτική.</p>
+<p>Αρχείο πρακτικών ελληνικών και διεθνών συνεδρίων, βιβλία, περιοδικά, διδακτορικές διατριβές και ειδήσεις για εκπαιδευτικούς, ερευνητές και φοιτητές που αναζητούν εναλλακτικές στη νεοφιλελεύθερη εκπαιδευτική πολιτική.</p>
 <div class="stats" id="stats"></div>
 </div>
 <div>
@@ -143,9 +143,9 @@ footer p{margin:0 0 8px;max-width:60em}
 <div class="empty" id="bnone" hidden>Δεν βρέθηκαν βιβλία με αυτά τα κριτήρια.</div>
 </div></section>
 
-<section class="band" id="yliko"><div class="wrap">
-<div class="head"><div><h2>Εκπαιδευτικό υλικό</h2><p class="lede">Υλικό για τη σχολική τάξη και την εκπαίδευση εκπαιδευτικών, με άδεια ανοιχτής χρήσης. Η συγκέντρωση ξεκινά.</p></div></div>
-<div class="grid3" id="mats"></div>
+<section class="band" id="didaktorika"><div class="wrap">
+<div class="head"><div><h2>Διδακτορικές διατριβές</h2><p class="lede">Διδακτορικές διατριβές ελληνικών πανεπιστημίων για την κριτική παιδαγωγική και την κριτική εκπαίδευση. Τα πλήρη κείμενα βρίσκονται στο Εθνικό Αρχείο Διδακτορικών Διατριβών (ΕΑΔΔ).</p></div></div>
+<div class="empty">Ο κατάλογος βρίσκεται υπό συγκέντρωση. Μέχρι τότε, αναζήτηση στο <a href="https://www.didaktorika.gr" target="_blank" rel="noopener">didaktorika.gr</a>.</div>
 </div></section>
 
 <section class="band alt" id="ekdiloseis"><div class="wrap">
@@ -319,8 +319,6 @@ const J=[
 ];
 document.getElementById('journals').innerHTML=J.map(j=>`<article class="card"><span class="tag">${esc(j.tag)}</span><h3>${esc(j.n)}</h3><p>${esc(j.d)}</p><span class="meta">${esc(j.m)}</span><a class="go" href="${esc(j.u)}" target="_blank" rel="noopener">Μετάβαση στο περιοδικό →</a></article>`).join('');
 
-const M=[['Σχέδια μαθημάτων','Διδακτικές προτάσεις για όλες τις βαθμίδες'],['Κείμενα και μεταφράσεις','Βασικά κείμενα της κριτικής παιδαγωγικής στα ελληνικά'],['Οπτικοακουστικό υλικό','Βιντεοσκοπημένες εισηγήσεις και διαλέξεις'],['Βιβλιογραφίες','Θεματικοί κατάλογοι με επαληθευμένες αναφορές'],['Εκπαίδευση εκπαιδευτικών','Υλικό για προπτυχιακά μαθήματα και επιμόρφωση']];
-document.getElementById('mats').innerHTML=M.map(m=>`<article class="card"><h3>${esc(m[0])}</h3><p>${esc(m[1])}</p><span class="meta">Υπό συγκέντρωση</span></article>`).join('');
 
 const E=[
 {d:'11–13',m:'Δεκ. 2026',t:'6ο Πανελλήνιο Συνέδριο Κριτικής Εκπαίδευσης',p:'Το πρόγραμμα θα αναρτηθεί σύντομα.'},
